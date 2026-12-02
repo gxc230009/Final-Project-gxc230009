@@ -8,6 +8,7 @@ class Particle():
         self.pos = pos
         self.size = size
         self.color = pygame.Color(0, 255, 0)
+        self.age = 0
         self.life = life
         self.dead = False
         self.alpha = 255
@@ -45,10 +46,10 @@ class ParticleTrail():
         self._update_pos()
         
     def _update_particles(self, dt):
-                for idx, particle in enumerate(self.particles):
-                    particle.update(dt)
-                    if particle.dead:
-                        del self.particles[idx]
+        for idx, particle in enumerate(self.particles):
+            particle.update(dt)
+            if particle.dead:
+                del self.particles[idx]
         
     def _update_pos(self):
                 x, y = self.pos
@@ -56,9 +57,17 @@ class ParticleTrail():
                 self.pos = (x, y)
         
     def draw(self, surface):
-                for particle in self.particles:
-                    particle.draw(surface)
+        for particle in self.particles:
+            particle.draw(surface)
 
+class FallingWord():
+    def __init__(self, word, screen_res):
+         self.word = word
+         self.x = random.randrange(0, screen_res[0] - 100)
+         self.y = random.randrange(-500, 0)
+         self.speed = random.randrange(100, 200)
+       
+     
 class Rain():
 
     def __init__(self, screen_res):
@@ -91,8 +100,8 @@ class Rain():
                 self.trails.insert(0, trail)
 
     def draw(self, surface):
-            for trail in self.trails:
-                trail.draw(surface)
+        for trail in self.trails:
+            trail.draw(surface)
 
 def main():
     pygame.init()
@@ -106,16 +115,15 @@ def main():
     while running:
         for event in pygame.event.get():
                     if event.type == pygame.QUIT:
-                        running = False
-                    if event.type == pygame.KEYDOWN:
-                        if event.key == pygame.K_ESCAPE:
-                            running = False
+                        running = False             
         rain.update(dt)
-        black = pygame.Color(45, 37, 56)    
+        black = pygame.Color(0, 0, 0)    
         screen.fill(black)
         rain.draw(screen)
-        rain.draw_umbrella(screen)
         pygame.display.flip()
         dt = clock.tick(12)
         
     pygame.quit()
+
+if __name__ == "__main__":
+      main()
