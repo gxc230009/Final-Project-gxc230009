@@ -66,6 +66,16 @@ class FallingWord():
          self.x = random.randrange(0, screen_res[0] - 100)
          self.y = random.randrange(-500, 0)
          self.speed = random.randrange(100, 200)
+         self.font = pygame.font.Font(None, 30)
+         self.surface = self.font.render(word, True, (255, 255, 255))
+         self.rect = self.surface.get_rect(topleft=(self.x, self.y))
+
+    def update(self, dt):
+        self.y += self.speed * dt / 1000
+        self.rect.topleft = (self.x, self.y)
+
+    def draw(self, surface):
+        surface.blit(self.surface, self.rect)
        
      
 class Rain():
