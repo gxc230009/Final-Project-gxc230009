@@ -84,13 +84,18 @@ class Rain():
         self.screen_res = screen_res
         self.words = []
         self.word_list = word_bank.MEDIUMS
+        self.collected_words = []
 
         for count in range(20):
              self._birth_new_word()
 
-    def update(self, dt):
+    def update(self, dt, bucket_rect):
             for word in self.words:
                 word.update(dt)
+            for word in self.words[:]:
+                 if bucket_rect.colliderect(word.rect):
+                      self.collected_words.append(word.word)
+                      self.words.remove(word)   
             self.words = [word for word in self.words if word.y < self.screen_res[1]]
             while len(self.words) < 20:
                  self._birth_new_word()
@@ -107,7 +112,7 @@ class Rain():
 def main():
     pygame.init()
     bucket = pygame.image.load("Bucket.png")
-    bucket = pygame.transform.scale(bucket, (30, 30))
+    bucket = pygame.transform.scale(bucket, (90, 90))
     pygame.mouse.set_visible(False)
     pygame.display.set_caption("Digital Rain")
     clock = pygame.time.Clock()
