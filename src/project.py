@@ -107,7 +107,8 @@ class Rain():
 def main():
     pygame.init()
     bucket = pygame.image.load("Bucket.png")
-    pygame.mouse.set_visble(False)
+    bucket = pygame.transform.scale(bucket, (30, 30))
+    pygame.mouse.set_visible(False)
     pygame.display.set_caption("Digital Rain")
     clock = pygame.time.Clock()
     dt = 0
