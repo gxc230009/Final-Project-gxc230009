@@ -82,36 +82,31 @@ class Rain():
 
     def __init__(self, screen_res):
         self.screen_res = screen_res
-        self.particle_size = 15
-        self.birth_rate = 1
-        self.trails = []
+        self.words = []
+        self.word_list = word_bank.MEDIUMS
+
+        for count in range(10):
+             self.birth_new_word()
 
     def update(self, dt):
-            self._birth_new_trails()
-            self._update_trails(dt)
-    
-    def _update_trails(self, dt):  
-            for idx, trail in enumerate(self.trails):
-                trail.update(dt)
-                if self._trail_is_offscreen(trail):
-                    del self.trails[idx]
+            for word in self.words:
+                word.update(dt)
+            self.words = [word for word in self.word if word.y < self.screen_res[1]]
+            while len(self.words) < 10:
+                 self._birth_new_word()
     
     def _trail_is_offscreen(self, trail):
             tail_is_offscreen = trail.particles[-1].pos[1] > self.screen_res[1]
             return tail_is_offscreen
 
-    def _birth_new_trails(self):
-            for count in range(self.birth_rate):
-                screen_width = self.screen_res[0]
-                x = random.randrange(0, screen_width, self.particle_size)
-                pos = (x, 0)
-                life = random.randrange(500, 3000)
-                trail = ParticleTrail(pos, self.particle_size, life)
-                self.trails.insert(0, trail)
+    def _birth_new_words(self):
+            word = random.choice(self.word_list)
+            falling_word = FallingWord(word, self.screen_res)
+            self.words.append(falling_word)
 
     def draw(self, surface):
-        for trail in self.trails:
-            trail.draw(surface)
+        for word in self.words:
+            word.draw(surface)
 
 def main():
     pygame.init()
