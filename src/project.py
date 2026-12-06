@@ -85,21 +85,17 @@ class Rain():
         self.words = []
         self.word_list = word_bank.MEDIUMS
 
-        for count in range(10):
-             self.birth_new_word()
+        for count in range(20):
+             self._birth_new_word()
 
     def update(self, dt):
             for word in self.words:
                 word.update(dt)
-            self.words = [word for word in self.word if word.y < self.screen_res[1]]
-            while len(self.words) < 10:
+            self.words = [word for word in self.words if word.y < self.screen_res[1]]
+            while len(self.words) < 20:
                  self._birth_new_word()
-    
-    def _trail_is_offscreen(self, trail):
-            tail_is_offscreen = trail.particles[-1].pos[1] > self.screen_res[1]
-            return tail_is_offscreen
 
-    def _birth_new_words(self):
+    def _birth_new_word(self):
             word = random.choice(self.word_list)
             falling_word = FallingWord(word, self.screen_res)
             self.words.append(falling_word)
@@ -110,6 +106,8 @@ class Rain():
 
 def main():
     pygame.init()
+    bucket = pygame.image.load("Bucket.png")
+    pygame.mouse.set_visble(False)
     pygame.display.set_caption("Digital Rain")
     clock = pygame.time.Clock()
     dt = 0
@@ -125,8 +123,11 @@ def main():
         black = pygame.Color(0, 0, 0)    
         screen.fill(black)
         rain.draw(screen)
+        mouse_x, mouse_y = pygame.mouse.get_pos()
+        screen.blit(bucket, (mouse_x, mouse_y))
         pygame.display.flip()
         dt = clock.tick(12)
+        
         
     pygame.quit()
 
