@@ -113,7 +113,7 @@ class Rain():
         pygame.draw.rect(surface, (255, 255, 255), box, 2)
         font = pygame.font.Font(None, 25)
         text = font.render(", ".join(self.collected_words), True, (255, 255, 255))
-        surface.blit(text, (20, 500))
+        surface.blit(text, (60, 520))
 
 def main():
     pygame.init()
