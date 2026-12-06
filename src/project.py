@@ -93,9 +93,10 @@ class Rain():
             for word in self.words:
                 word.update(dt)
             for word in self.words[:]:
-                 if bucket_rect.colliderect(word.rect):
+                 if bucket_rect.colliderect(word.rect) and len(self.collected_words) < 1:
                       self.collected_words.append(word.word)
                       self.words.remove(word)   
+                      break
             self.words = [word for word in self.words if word.y < self.screen_res[1]]
             while len(self.words) < 20:
                  self._birth_new_word()
@@ -108,11 +109,11 @@ class Rain():
     def draw(self, surface):
         for word in self.words:
             word.draw(surface)
-        box = pygame.Rect(100, 100, 100, 100)
+        box = pygame.Rect(50, 500, 700, 50)
         pygame.draw.rect(surface, (255, 255, 255), box, 2)
         font = pygame.font.Font(None, 25)
         text = font.render(", ".join(self.collected_words), True, (255, 255, 255))
-        surface.blit(text, (100, 100))
+        surface.blit(text, (20, 500))
 
 def main():
     pygame.init()
@@ -130,11 +131,12 @@ def main():
         for event in pygame.event.get():
                     if event.type == pygame.QUIT:
                         running = False             
-        rain.update(dt)
         black = pygame.Color(0, 0, 0)    
         screen.fill(black)
         rain.draw(screen)
         mouse_x, mouse_y = pygame.mouse.get_pos()
+        bucket_rect = bucket.get_rect(topleft=(mouse_x, mouse_y))
+        rain.update(dt, bucket_rect)
         screen.blit(bucket, (mouse_x, mouse_y))
         pygame.display.flip()
         dt = clock.tick(12)
