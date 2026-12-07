@@ -136,19 +136,30 @@ def main():
     if word_goal == 0:
          return
     pygame.mouse.set_visible(False)
-
+    if not transitions(screen, clock, "Medium"):
+         pygame.quit()
+         return
     medium_words = run_round(screen, clock, resolution, bucket, word_goal, word_bank.MEDIUMS)
     if medium_words is None:
         pygame.quit()
         return
+    if not transitions(screen, clock, "Colors"):
+         pygame.quit()
+         return
     color_words = run_round(screen, clock, resolution, bucket, word_goal, word_bank.COLORS)
     if color_words is None:
         pygame.quit()
         return
+    if not transitions(screen, clock, "Emotions"):
+         pygame.quit()
+         return
     emotions_words = run_round(screen, clock, resolution, bucket, word_goal, word_bank.EMOTIONS)
     if emotions_words is None:
         pygame.quit()
         return
+    if not transitions(screen, clock, "Ideas"):
+         pygame.quit()
+         return
     ideas_words = run_round(screen, clock, resolution, bucket, word_goal, word_bank.IDEAS)
     if ideas_words is None:
         pygame.quit
