@@ -2,64 +2,6 @@ import word_bank
 import random
 import pygame
 
-class Particle():
-    
-    def __init__(self, pos=(0,0), size=15, life=1000):
-        self.pos = pos
-        self.size = size
-        self.color = pygame.Color(0, 255, 0)
-        self.age = 0
-        self.life = life
-        self.dead = False
-        self.alpha = 255
-        self.surface = self.update_surface()
-
-    def update(self, dt):
-            self.age += dt
-            if self.age > self.life:
-                self.dead = True
-            self.alpha = 255 * (1 - (self.age / self.life))
-    
-    def update_surface(self):
-            surf = pygame.Surface((self.size*0.8, self.size*0.8))
-            surf.fill(self.color)
-            return surf
-    
-    def draw(self, surface):
-            if self.dead:
-                return
-            self.surface.set_alpha(self.alpha)
-            surface.blit(self.surface, self.pos)
-
-class ParticleTrail():
-
-    def __init__(self, pos, size, life):
-        self.pos = pos
-        self.size = size
-        self.life = life
-        self.particles = []
-
-    def update(self, dt):
-        particle = Particle(self.pos, size=self.size, life=self.life)
-        self.particles.insert(0, particle)
-        self._update_particles(dt)
-        self._update_pos()
-        
-    def _update_particles(self, dt):
-        for idx, particle in enumerate(self.particles):
-            particle.update(dt)
-            if particle.dead:
-                del self.particles[idx]
-        
-    def _update_pos(self):
-                x, y = self.pos
-                y += self.size
-                self.pos = (x, y)
-        
-    def draw(self, surface):
-        for particle in self.particles:
-            particle.draw(surface)
-
 class FallingWord():
     def __init__(self, word, screen_res):
          self.word = word
@@ -80,16 +22,19 @@ class FallingWord():
      
 class Rain():
 
-    def __init__(self, screen_res):
+    def __init__(self, screen_res, word_goal):
         self.screen_res = screen_res
         self.words = []
         self.word_list = word_bank.MEDIUMS
         self.collected_words = []
+        self.word_goal = word_goal
 
         for count in range(20):
              self._birth_new_word()
 
     def update(self, dt, bucket_rect):
+            if len(self.collected_words) >= self.word_goal:
+                 return
             for word in self.words:
                 word.update(dt)
             for word in self.words[:]:
@@ -97,6 +42,9 @@ class Rain():
                       self.collected_words.append(word.word)
                       self.words.remove(word)   
                       break
+            if len(self.collected_words) >= self.word_goal:
+                 self.word = []
+                 return
             self.words = [word for word in self.words if word.y < self.screen_res[1]]
             while len(self.words) < 20:
                  self._birth_new_word()
@@ -115,6 +63,33 @@ class Rain():
         text = font.render(", ".join(self.collected_words), True, (255, 255, 255))
         surface.blit(text, (60, 520))
 
+def choose_word_count(screen):
+     font = pygame.font.Font(None, 40)
+     buttons = []
+     for i in range (1,4):
+          rect = pygame.Rect(250, 150 + (i * 80), 300, 50)
+          buttons.append((rect, i))
+     while True:
+        screen.fill((0,0,0))
+        title = font.render("How many words?", True, (255, 255, 255))
+        screen.blit(title, (250, 70))
+        for rect, number in buttons:
+          pygame.draw.rect(screen, (50, 100, 200), rect)
+          text = font.render(f"{number} Words(s)", True, (255, 255, 255))
+          screen.blit(text, (rect.x + 80, rect.y + 10))
+        pygame.display.flip()
+        for event in pygame.event.get():
+             if event.type == pygame.QUIT:
+                  pygame.quit()
+                  return 0
+             if event.type == pygame.MOUSEBUTTONDOWN:
+                  for rect, number in buttons:
+                       if rect.collidepoint(event.pos):
+                            return number
+        
+    
+            
+
 def main():
     pygame.init()
     bucket = pygame.image.load("Bucket.png")
@@ -122,10 +97,13 @@ def main():
     pygame.mouse.set_visible(False)
     pygame.display.set_caption("Digital Rain")
     clock = pygame.time.Clock()
-    dt = 0
     resolution = (800, 600)
     screen = pygame.display.set_mode(resolution)       
-    rain = Rain(resolution)
+    word_goal = choose_word_count(screen)
+    if word_goal == 0:
+         return
+    rain = Rain(resolution, word_goal)
+    rain.word_goal = word_goal
     running = True
     while running:
         for event in pygame.event.get():
@@ -140,7 +118,7 @@ def main():
         screen.blit(bucket, (mouse_x, mouse_y))
         pygame.display.flip()
         dt = clock.tick(12)
-        
+    
         
     pygame.quit()
 
