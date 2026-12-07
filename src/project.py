@@ -87,7 +87,15 @@ def choose_word_count(screen):
                        if rect.collidepoint(event.pos):
                             return number
         
-    
+def run_round(screen, clock, resolution, bucket, word_goal, word_list):
+     rain = Rain(resolution, word_goal, word_list)
+
+     while len(rain.collected_words) < word_goal:
+          dt = clock.tick(24)
+
+          for event in pygame.event.get():
+               if event.type == pygame.QUIT:
+                    return None   
             
 
 def main():
