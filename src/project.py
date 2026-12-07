@@ -38,7 +38,7 @@ class Rain():
             for word in self.words:
                 word.update(dt)
             for word in self.words[:]:
-                 if bucket_rect.colliderect(word.rect) and len(self.collected_words) < 1:
+                 if bucket_rect.colliderect(word.rect):
                       self.collected_words.append(word.word)
                       self.words.remove(word)   
                       break
@@ -75,7 +75,7 @@ def choose_word_count(screen):
         screen.blit(title, (250, 70))
         for rect, number in buttons:
           pygame.draw.rect(screen, (50, 100, 200), rect)
-          text = font.render(f"{number} Words(s)", True, (255, 255, 255))
+          text = font.render(f"{number} Word(s)", True, (255, 255, 255))
           screen.blit(text, (rect.x + 80, rect.y + 10))
         pygame.display.flip()
         for event in pygame.event.get():
@@ -94,7 +94,6 @@ def main():
     pygame.init()
     bucket = pygame.image.load("Bucket.png")
     bucket = pygame.transform.scale(bucket, (90, 90))
-    pygame.mouse.set_visible(False)
     pygame.display.set_caption("Digital Rain")
     clock = pygame.time.Clock()
     resolution = (800, 600)
@@ -102,10 +101,12 @@ def main():
     word_goal = choose_word_count(screen)
     if word_goal == 0:
          return
+    pygame.mouse.set_visible(False)
     rain = Rain(resolution, word_goal)
     rain.word_goal = word_goal
     running = True
     while running:
+        dt = clock.tick(24)
         for event in pygame.event.get():
                     if event.type == pygame.QUIT:
                         running = False             
@@ -117,7 +118,7 @@ def main():
         rain.update(dt, bucket_rect)
         screen.blit(bucket, (mouse_x, mouse_y))
         pygame.display.flip()
-        dt = clock.tick(12)
+        
     
         
     pygame.quit()
