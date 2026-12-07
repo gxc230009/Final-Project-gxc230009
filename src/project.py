@@ -117,21 +117,27 @@ def main():
     if word_goal == 0:
          return
     pygame.mouse.set_visible(False)
-    rain = Rain(resolution, word_goal)
-    rain.word_goal = word_goal
-    running = True
-    while running:
-        dt = clock.tick(24)
-        for event in pygame.event.get():
-                    if event.type == pygame.QUIT:
-                        running = False             
-        black = pygame.Color(0, 0, 0)    
-        screen.fill(black)
-        rain.draw(screen)
-        mouse_x, mouse_y = pygame.mouse.get_pos()
-        bucket_rect = bucket.get_rect(topleft=(mouse_x, mouse_y))
-        rain.update(dt, bucket_rect)
-        screen.blit(bucket, (mouse_x, mouse_y))
+
+    medium_words = run_round(screen, clock, resolution, bucket, word_goal, word_bank.MEDIUMS)
+    if medium_words is None:
+        pygame.quit()
+        return
+    color_words = run_round(screen, clock, resolution, bucket, word_goal, word_bank.COLORS)
+    if color_words is None:
+        pygame.quit()
+        return
+    emotions_words = run_round(screen, clock, resolution, bucket, word_goal, word_bank.EMOTIONS)
+    if emotions_words is None:
+        pygame.quit()
+        return
+    ideas_words = run_round(screen, clock, resolution, bucket, word_goal, word_bank.IDEAS)
+    if ideas_words is None:
+        pygame.quit
+        return
+    pygame.mouse.set
+
+         
+    
         pygame.display.flip()
         
     
