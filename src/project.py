@@ -96,7 +96,14 @@ def run_round(screen, clock, resolution, bucket, word_goal, word_list):
           for event in pygame.event.get():
                if event.type == pygame.QUIT:
                     return None   
-            
+          mouse_x, mouse_y = pygame.mouse.get_pos()
+          bucket_rect = bucket.get_rect(topleft=(mouse_x, mouse_y))
+          rain.update(dt, bucket_rect)
+          screen.fill((0, 0, 0))
+          rain.draw(screen)
+          screen.blit(bucket, (mouse_x, mouse_y))
+          pygame.display.flip()
+     return rain.collected_words
 
 def main():
     pygame.init()
