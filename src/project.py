@@ -105,6 +105,14 @@ def run_round(screen, clock, resolution, bucket, word_goal, word_list):
           pygame.display.flip()
      return rain.collected_words
 
+def transitions(screen, clock, title):
+     font = pygame.font.Font(None, 70)
+     text = font.render(title, True, (255, 255, 255))
+     time_passed = 0
+     while time_passed
+
+
+
 def main():
     pygame.init()
     bucket = pygame.image.load("Bucket.png")
@@ -134,13 +142,7 @@ def main():
     if ideas_words is None:
         pygame.quit
         return
-    pygame.mouse.set
-
-         
-    
-        pygame.display.flip()
-        
-    
+    pygame.mouse.set_visible(True)
         
     pygame.quit()
 
