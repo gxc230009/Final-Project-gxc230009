@@ -109,7 +109,18 @@ def transitions(screen, clock, title):
      font = pygame.font.Font(None, 70)
      text = font.render(title, True, (255, 255, 255))
      time_passed = 0
-     while time_passed
+     while time_passed < 1000:
+          dt = clock.tick(24)
+          time_passed += dt
+          for event in pygame.event.get():
+               if event.type == pygame.QUIT:
+                    return False
+          screen.fill((0, 0, 0))
+          text.set_alpha(min(255, int(time_passed / 1000 * 255)))
+          rect = text.get_rect(center=(400, 300))
+          screen.blit(text, rect)
+          pygame.display.flip
+     return True
 
 
 
