@@ -22,10 +22,10 @@ class FallingWord():
      
 class Rain():
 
-    def __init__(self, screen_res, word_goal):
+    def __init__(self, screen_res, word_goal, word_list):
         self.screen_res = screen_res
         self.words = []
-        self.word_list = word_bank.MEDIUMS
+        self.word_list = word_list
         self.collected_words = []
         self.word_goal = word_goal
 
