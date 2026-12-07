@@ -122,7 +122,12 @@ def transitions(screen, clock, title):
           pygame.display.flip
      return True
 
+def show_results(screen, results):
+     font = pygame.font.Font(None, 40)
+     small_font = pygame.font.Font(None, 30)
 
+     while True:
+          
 
 def main():
     pygame.init()
