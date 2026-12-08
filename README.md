@@ -1,6 +1,6 @@
 # Final-Project-Brainstorm-for-art-gxc230009
-## url
-## repository
+## https://youtu.be/CFcXjaUBFNk?si=zj7ZSzd4iinBHFxo
+## (https://github.com/gxc230009/Final-Project-gxc230009.git)
 
 ## Project
 Brainstorm for Art is a program that helps artist who are having art block or don’t know what to draw
