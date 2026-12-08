@@ -67,16 +67,16 @@ def choose_word_count(screen):
      font = pygame.font.Font(None, 40)
      buttons = []
      for i in range (1,4):
-          rect = pygame.Rect(250, 150 + (i * 80), 300, 50)
+          rect = pygame.Rect(150 +((i - 1) * 195), 340, 110, 80)
           buttons.append((rect, i))
      while True:
-        screen.fill((0,0,0))
+        screen.fill((198, 158, 255))
         title = font.render("How many words?", True, (255, 255, 255))
-        screen.blit(title, (250, 70))
+        screen.blit(title, (200, 70))
         for rect, number in buttons:
-          pygame.draw.rect(screen, (50, 100, 200), rect)
-          text = font.render(f"{number} Word(s)", True, (255, 255, 255))
-          screen.blit(text, (rect.x + 80, rect.y + 10))
+          pygame.draw.rect(screen, (45, 18, 85), rect)
+          text = font.render(f"{number} ", True, (255, 255, 255))
+          screen.blit(text, text.get_rect(center=rect.center))
         pygame.display.flip()
         for event in pygame.event.get():
              if event.type == pygame.QUIT:
@@ -99,7 +99,7 @@ def run_round(screen, clock, resolution, bucket, word_goal, word_list):
           mouse_x, mouse_y = pygame.mouse.get_pos()
           bucket_rect = bucket.get_rect(topleft=(mouse_x, mouse_y))
           rain.update(dt, bucket_rect)
-          screen.fill((0, 0, 0))
+          screen.fill((198, 158, 255))
           rain.draw(screen)
           screen.blit(bucket, (mouse_x, mouse_y))
           pygame.display.flip()
@@ -115,7 +115,7 @@ def transitions(screen, clock, title):
           for event in pygame.event.get():
                if event.type == pygame.QUIT:
                     return False
-          screen.fill((0, 0, 0))
+          screen.fill((198, 158, 255))
           text.set_alpha(min(255, int(time_passed / 1000 * 255)))
           rect = text.get_rect(center=(400, 300))
           screen.blit(text, rect)
@@ -127,12 +127,12 @@ def show_results(screen, results):
      small_font = pygame.font.Font(None, 30)
 
      while True:
-          screen.fill((0, 0, 0))
+          screen.fill((198, 158, 255))
           title = font.render("What to draw", True, (255, 255, 255))
           screen.blit(title, (320, 40))
           y = 120
           for category, words in results:
-               heading = font.render(category, True, (100, 200, 255))
+               heading = font.render(category, True, (45, 18, 85))
                screen.blit(heading, (100, y))
                word_text = small_font.render(", ".join(words), True, (255, 255, 255))
                screen.blit(word_text, (300, y + 5))
@@ -146,15 +146,15 @@ def show_results(screen, results):
 
 def start_screen(screen):
      font = pygame.font.Font(None, 65)
-     button_font = pygame.font.Font(None, 70)
+     button_font = pygame.font.Font(None, 32)
      button = pygame.Rect(100, 450, 200, 70)
      while True:
-          screen.fill((0, 0, 0))
-          title = font.render("Brainstorm: ", True (255, 255, 255))
+          screen.fill((198, 158, 255))
+          title = font.render("Brainstorm: ", True, (255, 255, 255))
           subtitle = button_font.render("Cure for art block", True, (255, 255, 255))
           screen.blit(title, title.get_rect(center=(200, 150)))
           screen.blit(subtitle, subtitle.get_rect(center=(200, 220)))
-          pygame.draw.rect(screen, (50, 100, 200), button)
+          pygame.draw.rect(screen, (45, 18, 85), button)
           play_text = button_font.render("PLAY", True, (255, 255, 255))
           screen.blit(play_text, play_text.get_rect(center=button.center))
           pygame.display.flip()
