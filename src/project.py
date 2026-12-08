@@ -127,7 +127,22 @@ def show_results(screen, results):
      small_font = pygame.font.Font(None, 30)
 
      while True:
-          
+          screen.fill((0, 0, 0))
+          title = font.render("What to draw", True, (255, 255, 255))
+          screen.blit(title, (320, 40))
+          y = 120
+          for category, words in results:
+               heading = font.render(category, True, (100, 200, 255))
+               screen.blit(heading, (100, y))
+               word_text = small_font.render(", ".join(words), True, (255, 255, 255))
+               screen.blit(word_text, (300, y + 5))
+               y += 90
+          message = small_font.render("Close window to quit.", True, (255, 255, 255))
+          screen.blit(message, (270, 550))
+          pygame.display.flip()
+          for event in pygame.event.get():
+               if event.type == pygame.QUIT:
+                    return
 
 def main():
     pygame.init()
