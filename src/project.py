@@ -152,10 +152,12 @@ def main():
     clock = pygame.time.Clock()
     resolution = (800, 600)
     screen = pygame.display.set_mode(resolution)       
+    pygame.mouse.set_visible(False)
+
     word_goal = choose_word_count(screen)
     if word_goal == 0:
+         pygame.quit()
          return
-    pygame.mouse.set_visible(False)
     if not transitions(screen, clock, "Medium"):
          pygame.quit()
          return
@@ -163,6 +165,11 @@ def main():
     if medium_words is None:
         pygame.quit()
         return
+
+    word_goal = choose_word_count(screen)
+    if word_goal == 0:
+         pygame.quit()
+         return
     if not transitions(screen, clock, "Colors"):
          pygame.quit()
          return
@@ -170,6 +177,11 @@ def main():
     if color_words is None:
         pygame.quit()
         return
+
+    word_goal = choose_word_count(screen)
+    if word_goal == 0:
+         pygame.quit()
+         return
     if not transitions(screen, clock, "Emotions"):
          pygame.quit()
          return
@@ -177,6 +189,11 @@ def main():
     if emotions_words is None:
         pygame.quit()
         return
+
+    word_goal = choose_word_count(screen)
+    if word_goal == 0:
+         pygame.quit()
+         return
     if not transitions(screen, clock, "Ideas"):
          pygame.quit()
          return
