@@ -147,7 +147,24 @@ def show_results(screen, results):
 def start_screen(screen):
      font = pygame.font.Font(None, 65)
      button_font = pygame.font.Font(None, 70)
-     
+     button = pygame.Rect(100, 450, 200, 70)
+     while True:
+          screen.fill((0, 0, 0))
+          title = font.render("Brainstorm: ", True (255, 255, 255))
+          subtitle = button_font.render("Cure for art block", True, (255, 255, 255))
+          screen.blit(title, title.get_rect(center=(200, 150)))
+          screen.blit(subtitle, subtitle.get_rect(center=(200, 220)))
+          pygame.draw.rect(screen, (50, 100, 200), button)
+          play_text = button_font.render("PLAY", True, (255, 255, 255))
+          screen.blit(play_text, play_text.get_rect(center=button.center))
+          pygame.display.flip()
+          for event in pygame.event.get():
+               if event.type == pygame.QUIT:
+                    return False
+               if event.type == pygame.MOUSEBUTTONDOWN:
+                    if button.collidepoint(event.pos):
+                         return True
+
 def main():
     pygame.init()
     bucket = pygame.image.load("Bucket.png")
@@ -155,7 +172,11 @@ def main():
     pygame.display.set_caption("Digital Rain")
     clock = pygame.time.Clock()
     resolution = (800, 600)
-    screen = pygame.display.set_mode(resolution)       
+    screen = pygame.display.set_mode(resolution)   
+    pygame.mouse.set_visible(True)
+    if not start_screen(screen):
+         pygame.quit()
+         return    
 
     word_goal = choose_word_count(screen)
     if word_goal == 0:
