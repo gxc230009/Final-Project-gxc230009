@@ -17,8 +17,7 @@ class FallingWord():
         self.rect.topleft = (self.x, self.y)
 
     def draw(self, surface):
-        surface.blit(self.surface, self.rect)
-       
+        surface.blit(self.surface, self.rect)       
      
 class Rain():
 
