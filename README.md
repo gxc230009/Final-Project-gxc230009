@@ -1,6 +1,4 @@
-# Final-Project-gxc230009
-Final Project for Programming for Digital Arts
-#Brainstorm for Art
+# Final-Project-Brainstorm-for-art-gxc230009
 ## url
 ## repository
 
