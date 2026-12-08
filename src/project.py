@@ -63,16 +63,24 @@ class Rain():
         text = font.render(", ".join(self.collected_words), True, (255, 255, 255))
         surface.blit(text, (60, 520))
 
-def choose_word_count(screen):
+def choose_word_count(screen, category, image_file):
      font = pygame.font.Font(None, 40)
      buttons = []
+     image = pygame.image.load(image_file)
+     image = pygame.transform.scale(image, (180, 150))
      for i in range (1,4):
           rect = pygame.Rect(150 +((i - 1) * 195), 340, 110, 80)
           buttons.append((rect, i))
+          
      while True:
         screen.fill((198, 158, 255))
-        title = font.render("How many words?", True, (255, 255, 255))
-        screen.blit(title, (200, 70))
+        title = font.render(category, True, (255, 255, 255))
+        screen.blit(title, title.get_rect(center=(400, 60)))
+        prompt = font.render("How many words?", True, (255, 255, 255))
+        screen.blit(prompt, prompt.get_rect(center=(400, 120)))
+        image_rect = image.get_rect(center=(400, 270))
+        screen.blit(image, image_rect)
+
         for rect, number in buttons:
           pygame.draw.rect(screen, (45, 18, 85), rect)
           text = font.render(f"{number} ", True, (255, 255, 255))
@@ -125,11 +133,15 @@ def transitions(screen, clock, title):
 def show_results(screen, results):
      font = pygame.font.Font(None, 40)
      small_font = pygame.font.Font(None, 30)
+     image = pygame.image.load("Persona.PNG")
+     image = pygame.transform.scale(image, (220, 220))
 
      while True:
           screen.fill((198, 158, 255))
           title = font.render("What to draw", True, (255, 255, 255))
           screen.blit(title, (320, 40))
+          image_rect = image.get_rect(bottomleft=(20, 580))
+          screen.blit = (image, image_rect)
           y = 120
           for category, words in results:
                heading = font.render(category, True, (45, 18, 85))
@@ -148,12 +160,16 @@ def start_screen(screen):
      font = pygame.font.Font(None, 65)
      button_font = pygame.font.Font(None, 32)
      button = pygame.Rect(100, 450, 200, 70)
+     image = pygame.image.load("Persona.PNG")
+     image = pygame.transform.scale(image, (300, 300))
      while True:
           screen.fill((198, 158, 255))
           title = font.render("Brainstorm: ", True, (255, 255, 255))
           subtitle = button_font.render("Cure for art block", True, (255, 255, 255))
           screen.blit(title, title.get_rect(center=(200, 150)))
           screen.blit(subtitle, subtitle.get_rect(center=(200, 220)))
+          image_rect = image.get_rect(bottomleft=(20, 580))
+          screen.blit(image, image_rect)
           pygame.draw.rect(screen, (45, 18, 85), button)
           play_text = button_font.render("PLAY", True, (255, 255, 255))
           screen.blit(play_text, play_text.get_rect(center=button.center))
@@ -178,7 +194,7 @@ def main():
          pygame.quit()
          return    
 
-    word_goal = choose_word_count(screen)
+    word_goal = choose_word_count(screen, "Medium", "Mediums.PNG")
     if word_goal == 0:
          pygame.quit()
          return
@@ -190,7 +206,7 @@ def main():
         pygame.quit()
         return
 
-    word_goal = choose_word_count(screen)
+    word_goal = choose_word_count(screen, "Colors", "Colors.PNG")
     if word_goal == 0:
          pygame.quit()
          return
@@ -202,7 +218,7 @@ def main():
         pygame.quit()
         return
 
-    word_goal = choose_word_count(screen)
+    word_goal = choose_word_count(screen, "Emotions", "Emotions.PNG")
     if word_goal == 0:
          pygame.quit()
          return
@@ -214,7 +230,7 @@ def main():
         pygame.quit()
         return
 
-    word_goal = choose_word_count(screen)
+    word_goal = choose_word_count(screen, "Ideas", "Ideas.PNG")
     if word_goal == 0:
          pygame.quit()
          return
