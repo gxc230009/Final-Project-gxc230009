@@ -185,7 +185,11 @@ def main():
         pygame.quit
         return
     pygame.mouse.set_visible(True)
-        
+    results = [("Medium(s): ", medium_words),
+               ("Color(s): ", color_words),
+               ("Emotion(s): ", emotions_words),
+               ("Idea(s): ", ideas_words)]
+    show_results(screen, results)
     pygame.quit()
 
 if __name__ == "__main__":
