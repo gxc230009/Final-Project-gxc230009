@@ -144,6 +144,10 @@ def show_results(screen, results):
                if event.type == pygame.QUIT:
                     return
 
+def start_screen(screen):
+     font = pygame.font.Font(None, 65)
+     button_font = pygame.font.Font(None, 70)
+     
 def main():
     pygame.init()
     bucket = pygame.image.load("Bucket.png")
@@ -152,7 +156,6 @@ def main():
     clock = pygame.time.Clock()
     resolution = (800, 600)
     screen = pygame.display.set_mode(resolution)       
-    pygame.mouse.set_visible(False)
 
     word_goal = choose_word_count(screen)
     if word_goal == 0:
